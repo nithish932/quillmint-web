@@ -42,9 +42,22 @@ export function createInvoice(invoices: Invoice[], clientId: string): Invoice {
   };
 }
 
-/** Copies an invoice so it can be sent again (e.g. a monthly retainer). */
-export function duplicateInvoice(invoice: Invoice, _invoices: Invoice[]): Invoice {
-  return { ...invoice, id: newId(), items: invoice.items.map((i) => ({ ...i })) };
+/**
+ * Copies an invoice so it can be sent again (e.g. a monthly retainer).
+ * The copy is a new invoice: the next free number, issued today, due after the
+ * original's payment terms, and a draft. Client, line items, discount and GST
+ * are copied as they are. The original is not changed.
+ */
+export function duplicateInvoice(invoice: Invoice, invoices: Invoice[], on: string = today()): Invoice {
+  return {
+    ...invoice,
+    id: newId(),
+    number: nextInvoiceNumber(invoices),
+    issueDate: on,
+    dueDate: addDays(on, invoice.termsDays),
+    status: 'draft',
+    items: invoice.items.map((i) => ({ ...i })),
+  };
 }
 
 export function outstanding(invoices: Invoice[]): number {
