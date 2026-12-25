@@ -28,6 +28,18 @@ describe('computeTotals', () => {
     expect(t.total).toBe(17700);
   });
 
+  it('charges GST on the subtotal after the discount (INV-0142)', () => {
+    const t = computeTotals({
+      ...base,
+      discountPct: 10,
+      items: [
+        { description: 'Lobby redesign consultation', qty: 1, rate: 25000 },
+        { description: '3D renders', qty: 3, rate: 5000 },
+      ],
+    });
+    expect(t).toEqual({ subtotal: 40000, discount: 4000, gst: 6480, total: 42480 });
+  });
+
   it('handles an invoice with no items', () => {
     expect(computeTotals({ ...base, items: [] })).toEqual({ subtotal: 0, discount: 0, gst: 0, total: 0 });
   });

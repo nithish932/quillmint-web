@@ -10,7 +10,9 @@ export function subtotalOf(invoice: Invoice): number {
 export function computeTotals(invoice: Invoice): Totals {
   const subtotal = subtotalOf(invoice);
   const discount = (subtotal * invoice.discountPct) / 100;
-  const gst = (subtotal * invoice.gstPct) / 100;
-  const total = subtotal - discount + gst;
+  // A discount shown on the invoice reduces the taxable value, so GST is charged after it.
+  const taxable = subtotal - discount;
+  const gst = (taxable * invoice.gstPct) / 100;
+  const total = taxable + gst;
   return { subtotal: round2(subtotal), discount: round2(discount), gst: round2(gst), total: round2(total) };
 }
