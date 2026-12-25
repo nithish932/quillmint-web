@@ -1,0 +1,6 @@
+{
+  "enabledMcpjsonServers": ["tapeback-demo"],
+  "permissions": {
+    "deny": ["mcp__tapeback__*", "mcp__plugin_tapeback_tapeback__*", "mcp__claude_ai_Tapeback_meetings__*"]
+  }
+}

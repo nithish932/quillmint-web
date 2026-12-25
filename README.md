@@ -4,6 +4,16 @@
 
 Quillmint is quotes and invoices for small studios in India. This repo is its web app: a dashboard, an invoice list, invoice pages with GST totals, and clients. The data is the sample account of Studio Saffron Interiors, pinned to 22 Dec 2026.
 
+
+## Connect your coding agent to the demo calls
+
+This repo connects to Tapeback's demo account (server `tapeback-demo`), not to your own Tapeback account, whose tools are hidden here.
+
+- **Claude Code:** run `/mcp`, choose **tapeback-demo**, then **Authenticate**. On the Tapeback consent screen, choose **Use a different account** and sign in with the demo login.
+- **Codex:** run `codex mcp login tapeback_demo` and open the link the same way.
+
+Then ask, for example: *"Fix what Kavya showed me on yesterday's call."*
+
 ## Run it
 
 ```bash

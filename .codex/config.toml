@@ -1,0 +1,7 @@
+# The Tapeback demo account, for this repo only.
+[mcp_servers.tapeback_demo]
+url = "https://mcp.tapeback.in/mcp"
+
+# Hide your own Tapeback server here, if it's called tapeback.
+[mcp_servers.tapeback]
+enabled = false
