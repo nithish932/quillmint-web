@@ -75,3 +75,9 @@ th.num { text-align: right; }
 .totals { margin-left: auto; width: 360px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 20px; }
 .totals .row { display: flex; justify-content: space-between; padding: 7px 0; font-variant-numeric: tabular-nums; }
 .totals .grand { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 11px; font-weight: 700; font-size: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.chip:hover { background: #f8fafc; }
+.chip-count { display: inline-block; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: #f1f5f9; color: var(--muted); font-size: 12px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.chip.selected { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip.selected .chip-count { background: rgba(255, 255, 255, 0.2); color: #fff; }

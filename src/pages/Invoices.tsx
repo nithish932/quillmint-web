@@ -1,15 +1,35 @@
+import { useState } from 'react';
 import { useStore } from '../store';
 import { formatDate } from '../lib/dates';
 import { formatMoney } from '../lib/format';
-import { createInvoice, displayStatus } from '../lib/invoices';
+import {
+  STATUS_FILTERS,
+  countByFilter,
+  createInvoice,
+  displayStatus,
+  matchesFilter,
+  type StatusFilter,
+} from '../lib/invoices';
 import { computeTotals } from '../lib/totals';
 import { StatusBadge } from '../components/StatusBadge';
 import { go } from '../router';
 
+const FILTER_LABEL: Record<StatusFilter, string> = {
+  all: 'All',
+  draft: 'Draft',
+  sent: 'Sent',
+  overdue: 'Overdue',
+  paid: 'Paid',
+};
+
 export function Invoices() {
   const { state, dispatch } = useStore();
   const byClient = new Map(state.clients.map((c) => [c.id, c.name]));
-  const rows = [...state.invoices].sort((a, b) => b.number.localeCompare(a.number));
+  const [filter, setFilter] = useState<StatusFilter>('all');
+  const counts = countByFilter(state.invoices);
+  const rows = [...state.invoices]
+    .sort((a, b) => b.number.localeCompare(a.number))
+    .filter((inv) => matchesFilter(inv, filter));
 
   const onNew = () => {
     const draft = createInvoice(state.invoices, state.clients[0].id);
@@ -23,6 +43,21 @@ export function Invoices() {
         <h1>Invoices</h1>
         <button className="btn primary" onClick={onNew}>New invoice</button>
       </header>
+      <div className="chips" role="group" aria-label="Filter by status">
+        {STATUS_FILTERS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            className={`chip${f === filter ? ' selected' : ''}`}
+            aria-pressed={f === filter}
+            onClick={() => setFilter(f)}
+            data-filter={f}
+          >
+            {FILTER_LABEL[f]}
+            <span className="chip-count">{counts[f]}</span>
+          </button>
+        ))}
+      </div>
       <table className="table">
         <thead>
           <tr>

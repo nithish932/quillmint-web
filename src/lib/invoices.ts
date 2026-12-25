@@ -9,6 +9,25 @@ export function displayStatus(invoice: Invoice, on: string = today()): DisplaySt
   return invoice.status;
 }
 
+/** The status chips on the invoices page, in the order they are shown. */
+export type StatusFilter = 'all' | DisplayStatus;
+export const STATUS_FILTERS: StatusFilter[] = ['all', 'draft', 'sent', 'overdue', 'paid'];
+
+/** Whether an invoice shows under a chip. Uses the badge's rule, so an overdue invoice is not under Sent. */
+export function matchesFilter(invoice: Invoice, filter: StatusFilter, on: string = today()): boolean {
+  return filter === 'all' || displayStatus(invoice, on) === filter;
+}
+
+/** How many invoices fall under each chip. Every invoice is in exactly one chip besides All. */
+export function countByFilter(invoices: Invoice[], on: string = today()): Record<StatusFilter, number> {
+  const counts: Record<StatusFilter, number> = { all: 0, draft: 0, sent: 0, overdue: 0, paid: 0 };
+  for (const inv of invoices) {
+    counts.all += 1;
+    counts[displayStatus(inv, on)] += 1;
+  }
+  return counts;
+}
+
 export function daysOverdue(invoice: Invoice, on: string = today()): number {
   return Math.max(0, daysBetween(invoice.dueDate, on));
 }
